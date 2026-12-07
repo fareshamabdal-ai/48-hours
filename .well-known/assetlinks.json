@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.fareshamabdal_ai.twa",
+        "sha256_cert_fingerprints": ["BF:B7:E7:46:92:E0:90:59:85:B6:8D:89:3C:35:04:40:95:21:A7:F2:39:55:1F:CE:D0:C9:35:B2:43:77:56:D2"]
+      }
+    }]
