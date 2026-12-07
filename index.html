@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>٤٨ ساعة</title>
+<meta name="description" content="استنى ٤٨ ساعة قبل ما تشتري. سجّل الحاجة اللي عاجبانك، وبعد يومين قرّر.">
+<meta name="theme-color" content="#c95f5b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="٤٨ ساعة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --ds-terracotta: #c95f5b;
+    --ds-ochre: #d8b76a;
+    --ds-teal: #73a89a;
+    --ds-red: #ed313e;
+    --ds-page: #fdfcfb;
+    --ds-raised: #f6f2ef;
+    --ds-bg1: #ffffff;
+    --ds-ink: #4d3533;
+    --ds-ink-2: rgb(77 53 51 / 0.7);
+    --ds-ink-3: rgb(77 53 51 / 0.5);
+    --ds-border: rgb(77 53 51 / 0.2);
+    --ds-hairline: rgb(77 53 51 / 0.1);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+    background: var(--ds-raised);
+    color: var(--ds-ink);
+    font-family: "IBM Plex Sans Arabic", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ground {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 14px calc(28px + env(safe-area-inset-bottom));
+    background: var(--ds-raised);
+}
+
+.card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 22px 18px;
+    background: var(--ds-page);
+    border-radius: 24px;
+    box-shadow: 0 1px 2px rgb(37 31 33 / 6%), 0 6px 18px rgb(37 31 33 / 5%);
+    overflow-wrap: break-word;
+}
+
+.a48-shell { max-width: 520px; margin-inline: auto; }
+
+.a48-saved {
+    background: var(--ds-raised);
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.a48-saved-label { font-size: 13px; color: var(--ds-ink-2); }
+.a48-saved-value { font-size: 34px; font-weight: 600; color: var(--ds-teal); line-height: 1.25; letter-spacing: -0.01em; }
+.a48-saved-currency { font-size: 17px; font-weight: 500; }
+.a48-saved-sub { font-size: 12.5px; color: var(--ds-ink-3); line-height: 1.6; }
+
+.a48-add { margin-top: 14px; }
+.a48-stretch { display: flex; }
+.a48-stretch > * { flex: 1; }
+
+.a48-form {
+    border: 1px solid var(--ds-hairline);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.a48-field { display: flex; flex-direction: column; gap: 6px; }
+.a48-field > label { font-size: 13px; color: var(--ds-ink-2); }
+.a48-input {
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--ds-border);
+    background: var(--ds-bg1);
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ds-ink);
+    width: 100%;
+    box-sizing: border-box;
+}
+.a48-input::placeholder { color: var(--ds-ink-3); }
+.a48-input:focus { outline: 2px solid var(--ds-teal); outline-offset: 1px; border-color: transparent; }
+
+.a48-photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+    border: 1px dashed var(--ds-border);
+    border-radius: 12px;
+    color: var(--ds-ink-2);
+    font-size: 13px;
+    cursor: pointer;
+    overflow: hidden;
+    background: var(--ds-bg1);
+}
+.a48-photo img { max-height: 96px; border-radius: 10px; display: block; }
+.a48-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.a48-error { margin: 0; color: var(--ds-red); font-size: 13px; }
+
+.a48-section { margin-top: 30px; }
+.a48-section-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--ds-ink-2);
+    border-top: 1px solid var(--ds-hairline);
+    padding-top: 14px;
+}
+.a48-section-label > span:last-child { color: var(--ds-ink-3); font-size: 12px; }
+
+.a48-list { display: flex; flex-direction: column; gap: 10px; }
+
+.a48-card {
+    border: 1px solid var(--ds-hairline);
+    border-radius: 18px;
+    padding: 14px 16px;
+    background: var(--ds-bg1);
+}
+.a48-card-due { background: var(--ds-raised); border-color: transparent; }
+
+.a48-card-head { display: flex; align-items: center; gap: 12px; }
+.a48-thumb { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex: none; background: var(--ds-raised); }
+.a48-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.a48-name { font-size: 15.5px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.4; }
+.a48-price { font-size: 14px; color: var(--ds-ink-2); }
+
+.a48-remove {
+    border: 0;
+    background: none;
+    color: var(--ds-ink-3);
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 8px;
+    margin-inline-start: auto;
+    cursor: pointer;
+    min-height: 40px;
+    flex: none;
+}
+.a48-remove:hover { color: var(--ds-red); }
+
+.a48-bar { height: 4px; border-radius: 2px; background: var(--ds-hairline); margin-top: 14px; overflow: hidden; }
+.a48-bar-fill { height: 100%; border-radius: 2px; background: var(--ds-teal); transition: width 0.4s ease; }
+.a48-bar-fill.a48-bar-mid { background: var(--ds-ochre); }
+.a48-bar-fill.a48-bar-soon { background: var(--ds-terracotta); }
+
+.a48-remaining { margin: 8px 0 0; font-size: 13px; color: var(--ds-ink-2); }
+
+.a48-question { margin: 14px 0 0; font-size: 15px; line-height: 1.6; }
+.a48-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.a48-actions > * { width: 100%; }
+
+.a48-empty {
+    margin: 0;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--ds-raised);
+    color: var(--ds-ink-2);
+    font-size: 13.5px;
+    line-height: 1.8;
+}
+
+.a48-done-list { display: flex; flex-direction: column; }
+.a48-done-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ds-hairline);
+    font-size: 14px;
+}
+.a48-done-row:last-child { border-bottom: 0; }
+.a48-thumb-sm { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex: none; }
+.a48-done-name { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--ds-ink-2); }
+.a48-done-price { font-size: 13px; color: var(--ds-ink-3); flex: none; }
+.a48-badge { font-size: 12px; font-weight: 600; color: var(--ds-teal); flex: none; }
+.a48-badge-bought { color: var(--ds-ink-3); font-weight: 500; }
+.a48-done-row .a48-remove { margin-inline-start: 0; padding: 6px 4px; }
+
+.a48-empty-first { margin-top: 22px; }
+
+.btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--ds-ink); color: var(--ds-page); }
+.btn-primary:hover { background: #3f2b29; }
+.btn-secondary { background: var(--ds-bg1); color: var(--ds-ink); box-shadow: inset 0 0 0 1px var(--ds-hairline); }
+.btn-secondary:hover { background: var(--ds-raised); }
+
+.a48-note { margin-top: 26px; font-size: 12px; color: var(--ds-ink-3); text-align: center; }
+.a48-callout { margin-top: 26px; padding: 16px; border-radius: 8px; background: var(--ds-raised); }
+.a48-callout-title { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.a48-callout-body { margin: 0; font-size: 13px; color: var(--ds-ink-2); line-height: 1.7; }
+
+@media (min-width: 768px) {
+    .a48-saved { padding: 22px 24px; }
+    .a48-saved-value { font-size: 38px; }
+    .a48-card { padding: 16px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="ground">
+    <main class="card">
+        <div class="a48-shell">
+            <section class="a48-saved" id="a48-saved"></section>
+            <div class="a48-add" id="a48-add"></div>
+            <div id="a48-lists"></div>
+            <div id="a48-note"></div>
+        </div>
+    </main>
+</div>
+
+<noscript>
+    <p style="text-align:center;padding:20px">التطبيق محتاج JavaScript شغال في المتصفح.</p>
+</noscript>
+
+<script>
+(function () {
+    'use strict';
+
+    var HOUR = 60 * 60 * 1000;
+    var WINDOW = 48 * HOUR;
+    var SLOT_COUNT = 6;
+    var ITEMS_KEY = 'items.v1';
+    var PHOTO_PREFIX = 'photo';
+
+    var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    function ar(value) {
+        return String(value).replace(/[0-9]/g, function (digit) { return AR_DIGITS[Number(digit)]; });
+    }
+
+    function money(value) {
+        var rounded = Math.round(value * 100) / 100;
+        var text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+        return ar(text.replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+    }
+
+    function unit(count, forms) {
+        if (count === 1) return forms.one;
+        if (count === 2) return forms.two;
+        if (count <= 10) return ar(count) + ' ' + forms.few;
+        return ar(count) + ' ' + forms.many;
+    }
+
+    var HOURS = { one: 'ساعة واحدة', two: 'ساعتين', few: 'ساعات', many: 'ساعة' };
+    var MINUTES = { one: 'دقيقة واحدة', two: 'دقيقتين', few: 'دقايق', many: 'دقيقة' };
+    var DAYS = { one: 'يوم واحد', two: 'يومين', few: 'أيام', many: 'يوم' };
+    var THINGS = { one: 'حاجة واحدة', two: 'حاجتين', few: 'حاجات', many: 'حاجة' };
+
+    function remainingText(ms) {
+        if (ms <= 0) return 'خلص الوقت';
+        var totalMinutes = Math.ceil(ms / 60000);
+        if (totalMinutes < 1) return 'باقي أقل من دقيقة';
+        var days = Math.floor(totalMinutes / 1440);
+        var hours = Math.floor((totalMinutes % 1440) / 60);
+        var minutes = totalMinutes % 60;
+        var parts = [];
+        if (days > 0) parts.push(unit(days, DAYS));
+        if (hours > 0) parts.push(unit(hours, HOURS));
+        if (days === 0 && minutes > 0) parts.push(unit(minutes, MINUTES));
+        return 'باقي ' + parts.join(' و');
+    }
+
+    function parsePrice(raw) {
+        var normalized = String(raw)
+            .replace(/[٠-٩]/g, function (digit) { return String(AR_DIGITS.indexOf(digit)); })
+            .replace(/[٫،,\s]/g, '.')
+            .replace(/[^0-9.]/g, '');
+        var value = Number.parseFloat(normalized);
+        return Number.isFinite(value) ? Math.round(value * 100) / 100 : 0;
+    }
+
+    function newId() {
+        return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function esc(text) {
+        return String(text).replace(/[&<>"']/g, function (character) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+        });
+    }
+
+    function shrinkPhoto(file) {
+        return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var image = new Image();
+                image.onload = function () {
+                    var canvas = document.createElement('canvas');
+                    var context = canvas.getContext('2d');
+                    if (!context) { resolve(String(reader.result)); return; }
+                    var sizes = [260, 200, 150];
+                    var result = String(reader.result);
+                    for (var index = 0; index < sizes.length; index += 1) {
+                        var size = sizes[index];
+                        var scale = Math.min(1, size / Math.max(image.width, image.height));
+                        canvas.width = Math.max(1, Math.round(image.width * scale));
+                        canvas.height = Math.max(1, Math.round(image.height * scale));
+                        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                        result = canvas.toDataURL('image/jpeg', 0.6);
+                        if (result.length < 12000) break;
+                    }
+                    resolve(result);
+                };
+                image.onerror = reject;
+                image.src = String(reader.result);
+            };
+            reader.onerror = function () { reject(reader.error); };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    var storageOK = true;
+    var items = [];
+    var photos = [];
+
+    function readItems() {
+        try {
+            var raw = window.localStorage.getItem(ITEMS_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            storageOK = false;
+            return [];
+        }
+    }
+
+    function readPhotos() {
+        var list = [];
+        for (var index = 0; index < SLOT_COUNT; index += 1) {
+            try {
+                list.push(window.localStorage.getItem(PHOTO_PREFIX + index + '.v1') || '');
+            } catch (error) {
+                storageOK = false;
+                list.push('');
+            }
+        }
+        return list;
+    }
+
+    function saveItems(next) {
+        items = next;
+        try {
+            window.localStorage.setItem(ITEMS_KEY, JSON.stringify(next));
+        } catch (error) {
+            storageOK = false;
+        }
+    }
+
+    function savePhoto(slot, data) {
+        photos[slot] = data;
+        try {
+            window.localStorage.setItem(PHOTO_PREFIX + slot + '.v1', data);
+        } catch (error) {
+            storageOK = false;
+        }
+    }
+
+    items = readItems();
+    photos = readPhotos();
+
+    var now = Date.now();
+    var formOpen = false;
+    var draft = { name: '', price: '', photo: '' };
+    var errorText = '';
+
+    var savedEl = document.getElementById('a48-saved');
+    var addEl = document.getElementById('a48-add');
+    var listsEl = document.getElementById('a48-lists');
+    var noteEl = document.getElementById('a48-note');
+
+    function photoFor(item) {
+        if (item.photoSlot === undefined || item.photoSlot === null) return '';
+        return photos[item.photoSlot] || '';
+    }
+
+    function doneItems() {
+        return items.filter(function (item) { return item.decision; })
+            .sort(function (a, b) { return (b.decidedAt || 0) - (a.decidedAt || 0); });
+    }
+
+    function renderSaved() {
+        var passed = doneItems().filter(function (item) { return item.decision === 'passed'; });
+        var total = passed.reduce(function (sum, item) { return sum + item.price; }, 0);
+        var sub = passed.length === 0
+            ? 'أول ما تقول «مش محتاجه» على حاجة، سعرها بيتجمع هنا.'
+            : 'من ' + unit(passed.length, THINGS) + ' قلت لها لأ';
+        savedEl.innerHTML =
+            '<span class="a48-saved-label">وفّرت لحد دلوقتي</span>' +
+            '<span class="a48-saved-value">' + (total === 0 ? 'صفر' : money(total)) +
+            ' <span class="a48-saved-currency">جنيه</span></span>' +
+            '<span class="a48-saved-sub">' + sub + '</span>';
+    }
+
+    function itemCardHtml(item) {
+        var deadline = item.createdAt + WINDOW;
+        var isDue = now >= deadline;
+        var progress = Math.min(100, Math.max(0, ((now - item.createdAt) / WINDOW) * 100));
+        var hoursLeft = (deadline - now) / HOUR;
+        var tone = hoursLeft <= 6 ? 'a48-bar-soon' : hoursLeft <= 18 ? 'a48-bar-mid' : '';
+        var photo = photoFor(item);
+        var html = '<div class="a48-card' + (isDue ? ' a48-card-due' : '') + '">' +
+            '<div class="a48-card-head">' +
+            (photo ? '<img class="a48-thumb" src="' + photo + '" alt="">' : '') +
+            '<div class="a48-card-text">' +
+            '<span class="a48-name">' + esc(item.name) + '</span>' +
+            '<span class="a48-price">' + money(item.price) + ' جنيه</span>' +
+            '</div>' +
+            (isDue ? '' : '<button type="button" class="a48-remove" data-action="remove" data-id="' + item.id + '">مسح</button>') +
+            '</div>';
+        if (isDue) {
+            html += '<p class="a48-question">الـ٤٨ ساعة خلصت. لسه عايزها؟</p>' +
+                '<div class="a48-actions">' +
+                '<button type="button" class="btn btn-primary" data-action="pass" data-id="' + item.id + '">مش محتاجه</button>' +
+                '<button type="button" class="btn btn-secondary" data-action="buy" data-id="' + item.id + '">اشتريته</button>' +
+                '</div>';
+        } else {
+            html += '<div class="a48-bar"><div class="a48-bar-fill ' + tone + '" style="width: ' + progress + '%"></div></div>' +
+                '<p class="a48-remaining">' + remainingText(deadline - now) + '</p>';
+        }
+        return html + '</div>';
+    }
+
+    function renderLists() {
+        var list = items;
+        var due = list.filter(function (item) { return !item.decision && now >= item.createdAt + WINDOW; })
+            .sort(function (a, b) { return a.createdAt - b.createdAt; });
+        var waiting = list.filter(function (item) { return !item.decision && now < item.createdAt + WINDOW; })
+            .sort(function (a, b) { return a.createdAt - b.createdAt; });
+        var done = doneItems();
+        var html = '';
+
+        if (due.length > 0) {
+            html += '<section class="a48-section"><p class="a48-section-label"><span>وقت القرار</span>' +
+                '<span>' + unit(due.length, THINGS) + '</span></p><div class="a48-list">' +
+                due.map(itemCardHtml).join('') + '</div></section>';
+        }
+        if (waiting.length > 0) {
+            html += '<section class="a48-section"><p class="a48-section-label"><span>في الانتظار</span>' +
+                '<span>' + unit(waiting.length, THINGS) + '</span></p><div class="a48-list">' +
+                waiting.map(itemCardHtml).join('') + '</div></section>';
+        }
+        if (list.length === 0) {
+            html += '<p class="a48-empty a48-empty-first">مفيش حاجة مستنية. أول ما تشوف حاجة عاجبانك، ' +
+                'ضيفها هنا واستنى عليها يومين قبل ما تدفع.</p>';
+        }
+        if (done.length > 0) {
+            html += '<section class="a48-section"><p class="a48-section-label"><span>خلصت</span>' +
+                '<span>' + unit(done.length, THINGS) + '</span></p><div class="a48-done-list">' +
+                done.map(function (item) {
+                    var photo = photoFor(item);
+                    return '<div class="a48-done-row">' +
+                        (photo ? '<img class="a48-thumb-sm" src="' + photo + '" alt="">' : '') +
+                        '<span class="a48-done-name">' + esc(item.name) + '</span>' +
+                        '<span class="a48-done-price">' + money(item.price) + ' جنيه</span>' +
+                        '<span class="a48-badge' + (item.decision === 'bought' ? ' a48-badge-bought' : '') + '">' +
+                        (item.decision === 'passed' ? 'وفّرتها' : 'اشتريتها') + '</span>' +
+                        '<button type="button" class="a48-remove" data-action="remove" data-id="' + item.id + '">مسح</button>' +
+                        '</div>';
+                }).join('') + '</div></section>';
+        }
+        listsEl.innerHTML = html;
+    }
+
+    function renderNote() {
+        if (!storageOK) {
+            noteEl.innerHTML = '<div class="a48-callout">' +
+                '<span class="a48-callout-title">مش بيتحفظ</span>' +
+                '<p class="a48-callout-body">المتصفح مش بيسمح بالتحفظ هنا. لو فاتح الصفحة من وضع التصفح المتخفي، ' +
+                'اقفلها وافتحها في وضع عادي، وهترجع تلاقي كل حاجة زي ما سيبتها.</p></div>';
+        } else {
+            noteEl.innerHTML = '<p class="a48-note">محفوظ على هذا الجهاز</p>';
+        }
+    }
+
+    function renderAdd() {
+        if (!formOpen) {
+            addEl.innerHTML = '<div class="a48-stretch">' +
+                '<button type="button" class="btn btn-primary" data-action="open">ضيف حاجة عايز تشتريها</button></div>';
+            return;
+        }
+        addEl.innerHTML = '<div class="a48-form">' +
+            '<div class="a48-field"><label for="a48-name">اسم الحاجة</label>' +
+            '<input id="a48-name" class="a48-input" maxlength="60" placeholder="جاكيت جلد" autocomplete="off" value="' + esc(draft.name) + '"></div>' +
+            '<div class="a48-field"><label for="a48-price">السعر بالجنيه</label>' +
+            '<input id="a48-price" class="a48-input" inputmode="decimal" placeholder="٨٠٠" autocomplete="off" value="' + esc(draft.price) + '"></div>' +
+            '<div class="a48-field"><label for="a48-photo">صورة (اختياري)</label>' +
+            '<label class="a48-photo" for="a48-photo">' +
+            (draft.photo ? '<img src="' + draft.photo + '" alt="الصورة اللي اخترتها">' : '<span>دوس هنا تختار صورة من موبايلك</span>') +
+            '<input id="a48-photo" type="file" accept="image/*"></label></div>' +
+            (errorText ? '<p class="a48-error">' + esc(errorText) + '</p>' : '') +
+            '<div class="a48-actions">' +
+            '<button type="button" class="btn btn-primary" data-action="add">ابدأ العد</button>' +
+            '<button type="button" class="btn btn-secondary" data-action="cancel">إلغاء</button>' +
+            '</div></div>';
+
+        var nameInput = document.getElementById('a48-name');
+        var priceInput = document.getElementById('a48-price');
+        var photoInput = document.getElementById('a48-photo');
+
+        nameInput.addEventListener('input', function () {
+            draft.name = nameInput.value;
+            clearError();
+        });
+        nameInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') handleAdd();
+        });
+        priceInput.addEventListener('input', function () {
+            var converted = ar(priceInput.value);
+            if (converted !== priceInput.value) priceInput.value = converted;
+            draft.price = priceInput.value;
+            clearError();
+        });
+        priceInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') handleAdd();
+        });
+        photoInput.addEventListener('change', function () {
+            var file = photoInput.files && photoInput.files[0];
+            if (!file) return;
+            shrinkPhoto(file).then(function (data) {
+                draft.photo = data;
+                errorText = '';
+                renderAdd();
+            }).catch(function () {
+                errorText = 'الصورة دي مش راضية تتحمّل. جرّب غيرها أو كمّل من غيرها.';
+                renderAdd();
+            });
+        });
+    }
+
+    function clearError() {
+        if (!errorText) return;
+        errorText = '';
+        var existing = addEl.querySelector('.a48-error');
+        if (existing) existing.remove();
+    }
+
+    function resetForm() {
+        draft = { name: '', price: '', photo: '' };
+        errorText = '';
+        formOpen = false;
+    }
+
+    function handleAdd() {
+        var name = draft.name.trim();
+        var price = parsePrice(draft.price);
+        if (!name) {
+            errorText = 'اكتب اسم الحاجة الأول';
+            renderAdd();
+            return;
+        }
+        if (!price || price <= 0) {
+            errorText = 'اكتب سعر صحيح بالجنيه';
+            renderAdd();
+            return;
+        }
+
+        var next = items.slice();
+        var photoSlot;
+        if (draft.photo) {
+            var used = {};
+            next.forEach(function (item) {
+                if (item.photoSlot !== undefined && item.photoSlot !== null) used[item.photoSlot] = true;
+            });
+            for (var index = 0; index < SLOT_COUNT; index += 1) {
+                if (!used[index]) { photoSlot = index; break; }
+            }
+            if (photoSlot === undefined) {
+                var finished = doneItems().slice().reverse().filter(function (item) {
+                    return item.photoSlot !== undefined && item.photoSlot !== null;
+                });
+                var fallback = finished[0] || next.filter(function (item) {
+                    return item.photoSlot !== undefined && item.photoSlot !== null;
+                })[0];
+                photoSlot = fallback ? fallback.photoSlot : 0;
+                next = next.map(function (item) {
+                    return item.photoSlot === photoSlot ? Object.assign({}, item, { photoSlot: undefined }) : item;
+                });
+            }
+            savePhoto(photoSlot, draft.photo);
+        }
+
+        next.push({
+            id: newId(),
+            name: name,
+            price: price,
+            createdAt: Date.now(),
+            photoSlot: photoSlot
+        });
+
+        saveItems(next);
+        resetForm();
+        renderAll();
+    }
+
+    function handleRemove(id) {
+        saveItems(items.filter(function (item) { return item.id !== id; }));
+        renderAll();
+    }
+
+    function handleDecide(id, decision) {
+        saveItems(items.map(function (item) {
+            return item.id === id
+                ? Object.assign({}, item, { decision: decision, decidedAt: Date.now() })
+                : item;
+        }));
+        renderAll();
+    }
+
+    function renderAll() {
+        renderSaved();
+        renderAdd();
+        renderLists();
+        renderNote();
+    }
+
+    document.addEventListener('click', function (event) {
+        var target = event.target.closest('[data-action]');
+        if (!target) return;
+        var action = target.getAttribute('data-action');
+        var id = target.getAttribute('data-id');
+        if (action === 'open') { formOpen = true; renderAdd(); return; }
+        if (action === 'cancel') { resetForm(); renderAdd(); return; }
+        if (action === 'add') { handleAdd(); return; }
+        if (action === 'remove') { handleRemove(id); return; }
+        if (action === 'pass') { handleDecide(id, 'passed'); return; }
+        if (action === 'buy') { handleDecide(id, 'bought'); }
+    });
+
+    window.setInterval(function () {
+        now = Date.now();
+        renderSaved();
+        renderLists();
+    }, 15000);
+
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+            now = Date.now();
+            renderSaved();
+            renderLists();
+        }
+    });
+
+    renderAll();
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    }
+})();
+</script>
+</body>
+</html>
